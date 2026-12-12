@@ -44,13 +44,15 @@ span {
 }
 
 .container {
+  width: 100%;
   max-width: 152rem;
   margin: auto;
+  padding: 0 2rem;
 }
 
 .grid-three-cols {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.6rem;
   text-align: center;
   margin: 3.2rem 0;
@@ -61,61 +63,56 @@ header {
   margin: 3.2rem 0;
 }
 
+/* Search Box */
+
 .pokemon-search {
   width: 100%;
   display: flex;
   justify-content: center;
   margin-bottom: 3.2rem;
-}
-
-.card-demo {
-  display: flex;
-  justify-content: center;
-
-  & .pokemon-card {
-    min-height: 32rem;
-  }
+  padding: 0 1rem;
 }
 
 input[type="text"] {
   appearance: none;
   border: none;
   outline: none;
-  width: 32rem;
+  width: 100%;
+  max-width: 32rem;
   border-bottom: 0.2em solid #020d35;
-  background: rgba(#e91e63, 0.2);
+  background: rgba(233, 30, 99, 0.2);
   border-radius: 0.2em 0.2em 0 0;
   padding: 0.8em;
   font-size: 1.6rem;
-  color: #000000;
-  -webkit-border-radius: 0.2em 0.2em 0 0;
-  -moz-border-radius: 0.2em 0.2em 0 0;
-  -ms-border-radius: 0.2em 0.2em 0 0;
-  -o-border-radius: 0.2em 0.2em 0 0;
+  color: #000;
 }
+
+/* Pokemon Cards Grid */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   gap: 3.2rem;
 }
 
+/* Pokemon Card */
+
 .pokemon-card {
-  width: 36rem;
+  width: 100%;
+  min-width: 0;
   min-height: 42rem;
   box-shadow:
     rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
     rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
   background-color: #fff;
   border-radius: 0.2rem;
-  -webkit-border-radius: 0.2rem;
-  -moz-border-radius: 0.2rem;
-  -ms-border-radius: 0.2rem;
-  -o-border-radius: 0.2rem;
   padding: 1.6rem;
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .pokemon-card::before {
@@ -127,39 +124,21 @@ input[type="text"] {
   height: 40%;
   transform: rotate(180deg);
   background-color: #ebfbf1;
-  border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
-  z-index: 0;
   border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  -webkit-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  -moz-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  -ms-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  -o-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  transition:
-    transform 0.3s,
-    box-shadow 0.3s;
+  z-index: -1;
+  transition: all 0.3s ease;
 }
 
 .pokemon-card:hover::before {
-  -webkit-border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
-  -moz-border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
   border-radius: 50% 50% 100% 0% / 99% 100% 0% 1%;
-}
-
-.pokemon-card::before {
-  -webkit-transition: all 0.3s ease;
-  -moz-transition: all 0.3s ease;
-  transition: all 0.3s ease;
 }
 
 .pokemon-card:hover {
   transform: scale(1.03);
-  transition: all 0.3s;
-  -webkit-transition: all 0.3s;
-  -moz-transition: all 0.3s;
-  -ms-transition: all 0.3s;
-  -o-transition: all 0.3s;
   box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
 }
+
+/* Pokemon Image */
 
 figure {
   display: flex;
@@ -167,58 +146,246 @@ figure {
   filter: drop-shadow(0px 50px 100px rgba(50, 50, 93, 0.25));
 }
 
+.pokemon-image {
+  width: 60%;
+  max-width: 100%;
+  height: 15rem;
+  object-fit: contain;
+}
+
+/* Pokemon Name */
+
 .pokemon-name {
   font-size: 3.2rem;
   text-align: center;
   color: #000;
   text-transform: capitalize;
   margin-top: 2.4rem;
+  overflow-wrap: anywhere;
 }
+
+/* Pokemon Category */
 
 .pokemon-highlight {
   display: flex;
   justify-content: center;
   align-items: center;
-
   margin: 1.6rem 0;
-
-  & p {
-    padding: 0.6rem 2.4rem;
-    background-color: #2ecc71;
-    border-radius: 20rem;
-    -webkit-border-radius: 20rem;
-    -moz-border-radius: 20rem;
-    -ms-border-radius: 20rem;
-    -o-border-radius: 20rem;
-    color: #fff;
-    font-weight: bold;
-    text-transform: capitalize;
-  }
 }
 
-.pokemon-image {
-  width: 60%;
-  height: 15rem;
-}
-
-pokemon-info {
+.pokemon-highlight p {
+  padding: 0.6rem 2.4rem;
+  background-color: #2ecc71;
+  border-radius: 20rem;
+  color: #fff;
+  font-weight: bold;
+  text-transform: capitalize;
   text-align: center;
 }
 
-/* ///////////////////////////////////////// */
+/* Pokemon Information */
+
+.pokemon-info {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.card-demo {
+  display: flex;
+  justify-content: center;
+}
+
+.card-demo .pokemon-card {
+  min-height: 32rem;
+  max-width: 36rem;
+}
+
+/* Short Container */
+
 .short-container {
-  width: 65rem;
+  width: 100%;
+  max-width: 65rem;
+  margin: auto;
+  padding: 0 2rem;
+}
 
-  & h1 {
-    margin-bottom: 3.2rem;
+.short-container h1 {
+  margin-bottom: 3.2rem;
+}
+
+.short-container p {
+  margin-bottom: 1.6rem;
+}
+
+.short-container button {
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+
+/* ===================================
+          RESPONSIVE MEDIA QUERIES
+=================================== */
+
+/* Laptop and Small Desktop */
+
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.4rem;
   }
 
-  & p {
-    margin-bottom: 1.6rem;
+  h1 {
+    font-size: 4.8rem;
   }
 
-  & button {
-    padding: 0.6rem 0;
-    cursor: pointer;
+  .pokemon-name {
+    font-size: 2.8rem;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  h1 {
+    font-size: 4.2rem;
+  }
+
+  .pokemon-card {
+    min-height: 38rem;
+  }
+}
+
+/* Small Tablet */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.6rem;
+  }
+
+  h1 {
+    font-size: 3.6rem;
+  }
+
+  .cards {
+    gap: 1.6rem;
+  }
+
+  .pokemon-card {
+    padding: 1.2rem;
+  }
+
+  .pokemon-name {
+    font-size: 2.6rem;
+  }
+
+  .pokemon-image {
+    height: 13rem;
+  }
+
+  .grid-three-cols {
+    gap: 1rem;
+    margin: 2.4rem 0;
+  }
+
+  p,
+  span {
+    font-size: 1.4rem;
+  }
+}
+
+/* Mobile Devices */
+
+@media (max-width: 576px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .pokemon-card {
+    width: 100%;
+    max-width: 40rem;
+    min-height: auto;
+    margin: auto;
+    padding: 1.6rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  header {
+    margin: 2.4rem 0;
+  }
+
+  .pokemon-search {
+    margin-bottom: 2.4rem;
+  }
+
+  input[type="text"] {
+    max-width: 100%;
+  }
+
+  .pokemon-name {
+    font-size: 2.8rem;
+  }
+
+  .pokemon-image {
+    height: 15rem;
+  }
+
+  .grid-three-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pokemon-highlight p {
+    padding: 0.6rem 2rem;
+  }
+}
+
+/* Extra Small Mobile */
+
+@media (max-width: 360px) {
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  .pokemon-name {
+    font-size: 2.4rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .grid-three-cols {
+    gap: 0.6rem;
+  }
+
+  p,
+  span {
+    font-size: 1.2rem;
+  }
+}
+
+/* Disable Hover Animation on Touch Devices */
+
+@media (hover: none) {
+  .pokemon-card:hover {
+    transform: none;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .pokemon-card,
+  .pokemon-card::before {
+    transition: none;
   }
 }
